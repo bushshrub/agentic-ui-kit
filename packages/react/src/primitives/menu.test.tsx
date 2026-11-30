@@ -139,3 +139,20 @@ it("a Select's sheet stays closed until the Select opens", async () => {
   expect(screen.getByRole("button").textContent).toContain("Dark");
   expect(document.querySelector(".fixed.inset-0")).toBeNull();
 });
+
+it("as a sheet on phones, spans the screen whatever width the caller gives the popover", async () => {
+  stubWidth(true);
+  render(
+    <MenuTrigger>
+      <Button>Open</Button>
+      <Popover className="w-72 p-3">
+        <Menu><MenuItem>A</MenuItem></Menu>
+      </Popover>
+    </MenuTrigger>,
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Open" }));
+  const sheet = screen.getByRole("menu").closest(".rounded-t-chat-lg")!;
+  const classes = sheet.className.split(" ");
+  expect(classes).toContain("p-3");
+  expect(classes.indexOf("w-full!")).toBeGreaterThan(classes.indexOf("w-72"));
+});

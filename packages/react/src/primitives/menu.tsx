@@ -120,6 +120,8 @@ export function Popover({ className, offset = 6, sheet = 768, width = "auto", fu
             "flex max-h-[85dvh] w-full flex-col overflow-auto rounded-t-chat-lg border-t border-chat-popover-border bg-chat-popover pb-[env(safe-area-inset-bottom)] font-chat-sans text-chat-fg shadow-chat-popover outline-none",
             "data-entering:animate-chat-sheet-in data-exiting:animate-chat-sheet-out",
             className,
+            // A sheet spans the screen: a caller's width for the floating popover (w-72) must not shrink it.
+            "w-full! max-w-none!",
           )}
         >
           {content}
