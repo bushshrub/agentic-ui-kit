@@ -107,7 +107,8 @@ export function Popover({ className, offset = 6, sheet = 768, width = "auto", fu
         : children;
     if (isHidden) return <>{content}</>;
     const isOpen = props.isOpen ?? triggerState?.isOpen ?? false;
-    const onOpenChange = props.onOpenChange ?? triggerState?.setOpen;
+    // Not triggerState.setOpen: a submenu's is a no-op, so the backdrop tap would do nothing. Its open/close work.
+    const onOpenChange = props.onOpenChange ?? (triggerState && ((open: boolean) => (open ? triggerState.open() : triggerState.close())));
     return (
       <ModalOverlay
         isOpen={isOpen}
