@@ -5,6 +5,7 @@ import { defaultComponents, defaultRehypePlugins, Streamdown, type Components } 
 import { CodeBlock } from "../primitives/code-block";
 import { useChatExtensions } from "./extensions";
 import { useSmoothText } from "../hooks/smooth-text";
+import { escapeCurrencyDollars } from "./currency-dollars";
 import { rehypeWordFade } from "./word-fade";
 
 // Streamdown's sanitizer, adjusted for images: `data:` image sources survive (the image component below
@@ -257,7 +258,7 @@ const MarkdownBody = memo(function MarkdownBody({
       lineNumbers={false}
       linkSafety={{ enabled: false }}
     >
-      {text}
+      {escapeCurrencyDollars(text)}
     </Streamdown>
   );
 });

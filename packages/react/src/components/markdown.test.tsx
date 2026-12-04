@@ -157,3 +157,9 @@ it("lets renderImage draw every image, including raw html ones", () => {
   expect([...container.querySelectorAll("b")].map((b) => b.textContent)).toEqual(["one", "two"]);
   expect(container.querySelector("img")).toBeNull();
 });
+
+it("does not turn prices into math, but still renders $…$ math", () => {
+  const { container } = render(<Markdown>{"Your C$25 ask was too low. Ask C$55–60 for it. Area is $x^2$."}</Markdown>);
+  expect(container.textContent).toContain("C$25 ask was too low. Ask C$55–60 for it.");
+  expect(container.querySelectorAll(".katex").length).toBe(1);
+});
